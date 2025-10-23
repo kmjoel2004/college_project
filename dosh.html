@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News & Events - UCEP</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="images" href="./favicon.ico">
+    <style>
+      .logo {
+        height: 70px;
+        margin-right: 15px;
+      }
+      .university-header {
+        text-align: center;
+        padding: 15px 0;
+        background: #f8f9fa;
+      }
+      .university-name {
+        font-size: 1.2rem;
+        margin: 0;
+        font-weight: bold;
+      }
+      .college-name {
+        font-size: 1rem;
+        margin: 0;
+        color: #555;
+      }
+      .news-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- University Header with Logo -->
+    <div class="university-header sticky-top">
+      <div class="container">
+        <div class="logo-container text-center">
+          <div class="d-flex justify-content-center align-items-center">
+            <img
+              src="uceplogo.png"
+              alt="Anna University Chennai Logo"
+              class="logo"
+            />
+            <div>
+              <h1 class="university-name">ANNA UNIVERSITY CHENNAI</h1>
+              <h2 class="college-name">
+                UNIVERSITY COLLEGE OF ENGINEERING, PANRUTI
+              </h2>
+              <p class="mb-0 text-muted">
+                (A Constituent College of Anna University Chennai)
+              </p>
+              <p class="mb-0 text-muted">An AICTE Approved Institution</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+        </ul>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav"></div>
+      </div>
+    </nav>
+  </body>
+</html>

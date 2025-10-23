@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Edit Page</title>
+    <link rel="icon" type="images" href="./favicon.ico" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f4f4f4;
+      }
+      .editable {
+        background-color: #fff9c4;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+      .edit-section {
+        margin-bottom: 30px;
+      }
+      .btn {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-right: 10px;
+        font-size: 16px;
+      }
+      .save-btn {
+        background-color: #4caf50;
+        color: white;
+      }
+      .download-btn {
+        background-color: #ff9800;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Admin Edit Page</h1>
+    <p>
+      Edit the sections below and click "Save Changes" → then "Download HTML" to
+      update your website.
+    </p>
+
+    <!-- Hero Section -->
+    <div class="edit-section">
+      <h2>Hero Section Heading</h2>
+      <div id="heroHeading" class="editable" contenteditable="true">
+        Excellence in Engineering Education
+      </div>
+
+      <h2>Hero Section Subheading</h2>
+      <div id="heroSubheading" class="editable" contenteditable="true">
+        Preparing future engineers with cutting-edge knowledge, practical
+        skills, and ethical values.
+      </div>
+    </div>
+
+    <!-- Announcements -->
+    <div class="edit-section">
+      <h2>Announcements</h2>
+      <div id="announcements" class="editable" contenteditable="true">
+        2025 Admissions Open | Last date for application submission: October 30,
+        2025 | Entrance exam scheduled for November 15, 2025
+      </div>
+    </div>
+
+    <!-- News & Events -->
+    <div class="edit-section">
+      <h2>News & Events</h2>
+      <div id="news1" class="editable" contenteditable="true">
+        <strong>News:</strong> Applications for undergraduate programs are now
+        being accepted for the 2025 academic year.
+      </div>
+      <div id="event1" class="editable" contenteditable="true">
+        <strong>Event:</strong> Annual Tech Fest with competitions, workshops,
+        and guest lectures.
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <button class="btn save-btn" id="saveBtn">Save Changes</button>
+    <button class="btn download-btn" id="downloadBtn">Download HTML</button>
+
+    <script>
+      // Save changes to localStorage
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        localStorage.setItem(
+          "heroHeading",
+          document.getElementById("heroHeading").innerHTML
+        );
+        localStorage.setItem(
+          "heroSubheading",
+          document.getElementById("heroSubheading").innerHTML
+        );
+        localStorage.setItem(
+          "announcements",
+          document.getElementById("announcements").innerHTML
+        );
+        localStorage.setItem(
+          "news1",
+          document.getElementById("news1").innerHTML
+        );
+        localStorage.setItem(
+          "event1",
+          document.getElementById("event1").innerHTML
+        );
+        alert("Changes saved locally!");
+      });
+
+      // Download updated HTML
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", function () {
+          const heroHeading =
+            localStorage.getItem("heroHeading") ||
+            document.getElementById("heroHeading").innerHTML;
+          const heroSubheading =
+            localStorage.getItem("heroSubheading") ||
+            document.getElementById("heroSubheading").innerHTML;
+          const announcements =
+            localStorage.getItem("announcements") ||
+            document.getElementById("announcements").innerHTML;
+          const news1 =
+            localStorage.getItem("news1") ||
+            document.getElementById("news1").innerHTML;
+          const event1 =
+            localStorage.getItem("event1") ||
+            document.getElementById("event1").innerHTML;
+
+          const htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Updated Index Page</title>
+</head>
+<body>
+  <section class="hero-section">
+    <h1>${heroHeading}</h1>
+    <p>${heroSubheading}</p>
+  </section>
+
+  <section class="announcements">
+    <h2>Announcements</h2>
+    <div>${announcements}</div>
+  </section>
+
+  <section class="news-events">
+    <h2>News & Events</h2>
+    <div>${news1}</div>
+    <div>${event1}</div>
+  </section>
+</body>
+</html>
+    `;
+
+          const blob = new Blob([htmlContent], { type: "text/html" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+    </script>
+  </body>
+</html>

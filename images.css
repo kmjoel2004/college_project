@@ -1,0 +1,50 @@
+    body {
+      display: flex;
+      justify-content: center;   /* Horizontal center */
+      align-items: center;       /* Vertical center */
+      min-height: 100vh;         /* Full screen height */
+      margin: 0;
+      background: #f2f2f2;
+    }
+
+    .form-container {
+      width: 90%;
+      max-width: 400px;
+      padding: 20px;
+      background-color: hsl(0, 0%, 95%);
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .form-container input[type=text],
+    .form-container input[type=password] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .form-container button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 14px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .form-container button:hover {
+      opacity: 0.9;
+    }
+
+   
